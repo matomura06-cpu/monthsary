@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Love ❤️</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+      overflow-x:hidden;
+      color:white;
+    }
+
+    /* Floating hearts */
+    .heart{
+      position:fixed;
+      bottom:-20px;
+      font-size:20px;
+      animation: floatUp linear infinite;
+      opacity:0.7;
+      z-index:0;
+    }
+
+    @keyframes floatUp{
+      from{
+        transform:translateY(0) rotate(0deg);
+        opacity:0.8;
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    header{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      position:relative;
+      z-index:1;
+    }
+
+    header h1{
+      font-family:'Great Vibes', cursive;
+      font-size:5rem;
+      animation: fadeIn 2s ease;
+    }
+
+    header p{
+      margin-top:10px;
+      font-size:1.2rem;
+      max-width:600px;
+    }
+
+    .scroll-text{
+      margin-top:40px;
+      animation: bounce 2s infinite;
+      font-size:1rem;
+    }
+
+    @keyframes bounce{
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(10px); }
+    }
+
+    .gallery{
+      width:100%;
+      padding:50px 10%;
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      display:flex;
+      align-items:center;
+      gap:40px;
+      margin:100px 0;
+      opacity:0;
+      transform:translateY(80px);
+      transition:all 1s ease;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(10px);
+      border-radius:30px;
+      padding:30px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .card:nth-child(even){
+      flex-direction:row-reverse;
+    }
+
+    .card img{
+      width:350px;
+      height:450px;
+      object-fit:cover;
+      border-radius:25px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+      transition:0.5s;
+    }
+
+    .card img:hover{
+      transform:scale(1.05);
+    }
+
+    .text{
+      flex:1;
+    }
+
+    .date{
+      font-size:0.9rem;
+      opacity:0.8;
+      margin-bottom:10px;
+    }
+
+    .text h2{
+      font-family:'Great Vibes', cursive;
+      font-size:3rem;
+      margin-bottom:15px;
+    }
+
+    .text p{
+      font-size:1.1rem;
+      line-height:1.8;
+    }
+
+    .ending{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px;
+      position:relative;
+      z-index:1;
+    }
+
+    .ending-box{
+      max-width:900px;
+      background:rgba(255,255,255,0.15);
+      padding:50px;
+      border-radius:30px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        box-shadow:0 0 20px rgba(255,255,255,0.2);
+      }
+      to{
+        box-shadow:0 0 40px rgba(255,255,255,0.5);
+      }
+    }
+
+    .ending h2{
+      font-family:'Great Vibes', cursive;
+      font-size:4rem;
+      margin-bottom:20px;
+    }
+
+    .ending p{
+      font-size:1.2rem;
+      line-height:2;
+    }
+
+    audio{
+      display:none;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:900px){
+      .card{
+        flex-direction:column !important;
+        text-align:center;
+      }
+
+      .card img{
+        width:100%;
+        height:auto;
+      }
+
+      header h1{
+        font-size:3.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <!-- Replace aphrodite.mp3 with your music file -->
+  <audio autoplay loop controls>
+    <source src="aphrodite.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- FLOATING HEARTS -->
+  <script>
+    for(let i=0; i<30; i++){
+      let heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- HERO SECTION -->
+  <header>
+    <h1>For My Love ❤️</h1>
+    <p>
+      Every moment with you became one of my favorite memories.
+      So I made this little place filled with the moments I never want to forget.
+    </p>
+
+    <div class="scroll-text">
+      Scroll Down ↓
+    </div>
+  </header>
+
+  <!-- PHOTO GALLERY -->
+  <section class="gallery">
+
+   <!-- CARD 1 -->
+<div class="card">
+  <img src="photo1.jpg" alt="">
+  <div class="text">
+    <div class="date">January 21, 2026</div>
+    <h2>Our Beginning</h2>
+    <p>
+      I still remember how happy I felt talking to you that day.
+      You became someone special to me before I even realized it.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+  <img src="photo2.jpg" alt="">
+  <div class="text">
+    <div class="date">February 15, 2026</div>
+    <h2>Your Smile</h2>
+    <p>
+      Your smile honestly became one of my favorite things in this world.
+      It makes every bad day feel lighter.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+  <img src="photo3.jpg" alt="">
+  <div class="text">
+    <div class="date">April 18, 2026</div>
+    <h2>Little Moments</h2>
+    <p>
+      Even the smallest moments with you became memories I replay in my mind over and over again.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+  <img src="photo4.jpg" alt="">
+  <div class="text">
+    <div class="date">April 23, 2026</div>
+    <h2>Comfort</h2>
+    <p>
+      Being with you feels peaceful.
+      You became my comfort without even trying.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+  <img src="photo5.jpg" alt="">
+  <div class="text">
+    <div class="date">April 30, 2026</div>
+    <h2>My Favorite Person</h2>
+    <p>
+      Out of everyone in this world,
+      you're still the person I always want to talk to first.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+  <img src="photo6.jpg" alt="">
+  <div class="text">
+    <div class="date">May 14, 2026</div>
+    <h2>Always You</h2>
+    <p>
+      No matter how busy or tiring life gets,
+      my heart still finds its way back to you every single time.
+    </p>
+  </div>
+</div>
+
+<!-- CARD 7 -->
+<div class="card">
+  <img src="photo7.jpg" alt="">
+  <div class="text">
+    <div class="date">May 19, 2026</div>
+    <h2>Our First Monthsary ❤️</h2>
+    <p>
+      Happy first monthsary, my love. It honestly feels amazing knowing that we've already spent a whole month loving each other, making memories together, and becoming part of each other's lives. This past month may only be the beginning, but you've already made me happier than you probably realize. Thank you for your love, your patience, your care, and for making my days feel brighter just by being there. I hope this is only the start of many more months and years together because I truly love you with all my heart.
+    </p>
+  </div>
+</div>
+
+  </section>
+
+  <!-- ENDING -->
+  <section class="ending">
+    <div class="ending-box">
+      <h2>I Love You ❤️</h2>
+
+      <p>
+        Thank you for being part of my life and for giving me memories that I will always treasure. 
+        You made ordinary days feel special just by existing in them. Every laugh, every conversation, 
+        every moment with you became something I hold close to my heart. I may not always find the perfect 
+        words, but I hope you always know how deeply I care about you. No matter what happens, loving you 
+        will always be one of the most beautiful things I have ever felt.
+      </p>
+    </div>
+  </section>
+
+  <!-- SCROLL ANIMATION -->
+  <script>
+    const cards = document.querySelectorAll('.card');
+
+    window.addEventListener('scroll', () => {
+      cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+
+        if(cardTop < window.innerHeight - 100){
+          card.classList.add('show');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
